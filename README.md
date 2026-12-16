@@ -54,7 +54,7 @@ inside the `Runner` target, using the `RefinerSDK` version this plugin depends o
 `ios/refiner_flutter.podspec`):
 
 ```ruby
-pod 'RefinerSDK', :git => 'https://github.com/refiner-io/mobile-sdk-ios.git', :tag => '2.0.0'
+pod 'RefinerSDK', :git => 'https://github.com/refiner-io/mobile-sdk-ios.git', :tag => '2.2.1'
 ```
 
 Then run the following in your `ios` directory:
