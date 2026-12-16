@@ -180,7 +180,17 @@ await Refiner.setCountry(country: 'US');
 
 ### Set Color Scheme
 
-Surveys follow the device's light/dark appearance by default (`RefinerColorScheme.auto`). Use `Set Color Scheme` to force a scheme, for example when your app has its own theme switch:
+By default (`RefinerColorScheme.auto`), surveys follow your app's light or dark appearance. That is the device setting, unless your app overrides it. Use `Set Color Scheme` to force a scheme, for example when your app has its own theme switch.
+
+| Value | Behaviour |
+|---|---|
+| `RefinerColorScheme.auto` | Follows the app's light/dark appearance (default) |
+| `RefinerColorScheme.light` | Always uses the light colors |
+| `RefinerColorScheme.dark` | Always uses the dark colors |
+
+You can call `Set Color Scheme` at any time, also before initialization. A survey that is already open switches to the new scheme right away. The setting is not saved between app launches, so call it again on every launch, for example where you initialize Refiner.
+
+Dark mode colors are part of your survey design and are set in the Branding settings of a theme or survey. Surveys without dark mode colors are always shown with their light colors.
 
 ```dart
 await Refiner.setColorScheme(colorScheme: RefinerColorScheme.dark);

@@ -1,3 +1,9 @@
+## 2.3.0
+
+* Updated the native Refiner SDKs (iOS 2.2.1, Android 2.2.0)
+* Fixed: data added with `addToResponse` is always included in the survey response, even if your app clears it in the `onComplete` callback
+* Android: `initialize` no longer sends any request on its own. Nothing is sent until your app calls another method such as `identifyUser`, `trackEvent` or `showForm`, the same as on iOS
+
 ## 2.2.0
 
 * Updated the native Refiner SDKs (iOS 2.2.0, Android 2.1.2)
