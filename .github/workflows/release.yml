@@ -9,10 +9,14 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
+    outputs:
+      version: ${{ steps.version.outputs.VERSION }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Extract version from tag
         id: version
@@ -42,11 +46,23 @@ jobs:
       - name: Publish to pub.dev
         run: dart pub publish --force
 
+  # Separate job: the publishing job can mint a pub.dev OIDC token, so it gets no write
+  # access to the repository, and this job cannot publish to pub.dev.
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
       # Public release notes are reviewed and published by hand: create a DRAFT whose body is
       # the CHANGELOG section for this version (never an auto-generated commit list).
       - name: Extract release notes from CHANGELOG
         env:
-          VERSION: ${{ steps.version.outputs.VERSION }}
+          VERSION: ${{ needs.publish.outputs.version }}
         run: |
           awk -v v="$VERSION" '$0 ~ "^## " v "$" {f=1; next} f && /^## / {exit} f' CHANGELOG.md \
             | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}' > "$RUNNER_TEMP/release-notes.md"
@@ -55,7 +71,7 @@ jobs:
       - name: Create draft GitHub Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
-          tag_name: ${{ steps.version.outputs.VERSION }}
-          name: ${{ steps.version.outputs.VERSION }}
+          tag_name: ${{ needs.publish.outputs.version }}
+          name: ${{ needs.publish.outputs.version }}
           body_path: ${{ runner.temp }}/release-notes.md
           draft: true
