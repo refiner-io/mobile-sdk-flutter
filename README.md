@@ -54,7 +54,7 @@ inside the `Runner` target, using the `RefinerSDK` version this plugin depends o
 `ios/refiner_flutter.podspec`):
 
 ```ruby
-pod 'RefinerSDK', :git => 'https://github.com/refiner-io/mobile-sdk-ios.git', :tag => '2.2.1'
+pod 'RefinerSDK', :git => 'https://github.com/refiner-io/mobile-sdk-ios.git', :tag => '2.3.0'
 ```
 
 Then run the following in your `ios` directory:
@@ -269,7 +269,7 @@ await Refiner.startSession();
 ### Reset User
 
 Call `Reset User` to reset the user identifier previously set through `Identify User`. We recommend
-calling this method when the user logs out from your app.
+calling this method when the user logs out from your app. It also clears data set with `addToResponse` and closes an open survey. To set data for the next user, call `addToResponse` after `resetUser`.
 
 ```dart
 Refiner.resetUser();
