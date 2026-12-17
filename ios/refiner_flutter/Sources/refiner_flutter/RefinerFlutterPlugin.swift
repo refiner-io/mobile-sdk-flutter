@@ -79,7 +79,7 @@ public class RefinerFlutterPlugin: NSObject, FlutterPlugin {
                 }
                 self.setAnonymousId(anonymousId: anonymousId)
             default:
-                result(FlutterMethodNotImplemented)
+                return result(FlutterMethodNotImplemented)
             }
             result("success")
             
@@ -96,8 +96,9 @@ public class RefinerFlutterPlugin: NSObject, FlutterPlugin {
             case "enableClient":
                 self.enableClient()
             default:
-                result(FlutterMethodNotImplemented)
+                return result(FlutterMethodNotImplemented)
             }
+            result("success")
         }
     }
     

@@ -1,3 +1,14 @@
+## 2.4.0
+
+* Updated the native Refiner SDKs (iOS 2.3.0, Android 2.3.0)
+* `resetUser` now also clears any data set with `addToResponse` and closes an open survey. To set data for the next user, call `addToResponse` after `resetUser`
+* An open survey now closes when you switch to a different user or project
+* Fixed: user and project changes made while the SDK is disabled now take effect when you enable it again
+* Fixed: you can now `await` every method. Before, some calls such as `resetUser` and `ping` never completed
+* Fixed on iOS: `closeForm` now triggers `onClose` once instead of twice
+* Fixed on Android: `onShow` is now triggered reliably every time a survey is shown
+* Fixed on Android: an issue that could prevent some surveys from opening on older devices, such as those running Android 8
+
 ## 2.3.0
 
 * Updated the native Refiner SDKs (iOS 2.2.1, Android 2.2.0)

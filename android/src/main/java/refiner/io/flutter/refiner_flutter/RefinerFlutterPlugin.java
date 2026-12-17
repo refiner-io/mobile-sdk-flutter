@@ -53,6 +53,7 @@ public class RefinerFlutterPlugin implements FlutterPlugin, MethodCallHandler {
                     break;
                 }
                 setProject((String) args.get("projectId"));
+                success(result);
                 break;
             case "identifyUser":
                 Object identifyUserIdObj = args.get("userId");
